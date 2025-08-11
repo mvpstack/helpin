@@ -26,6 +26,8 @@
             "react-country-flag": "^3.0.2",
             "react-dom": "18.2.0",
             "react-icons": "^4.7.1",
+            "react-markdown": "^8.0.4",
+            "remark-gfm": "^3.0.1",
             "slugify": "^1.6.5"
       },
       "devDependencies": {
