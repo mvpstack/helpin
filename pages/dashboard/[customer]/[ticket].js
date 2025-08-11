@@ -1,3 +1,4 @@
+import Head from "next/head";
 import { Avatar, Grid, Input, Text } from '@geist-ui/core';
 import {
       createBrowserSupabaseClient,

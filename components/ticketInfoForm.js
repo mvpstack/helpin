@@ -14,34 +14,48 @@ import CreateTicket from './createTicketForCustomer';
 
 const TicketInfoForm = ({ activeCustomerObj }) => {
       const [errorMessage, setErrorMessage] = useState('');
+      
+      // Protection contre les données manquantes
+      if (!activeCustomerObj) {
+            return (
+                  <div className="ticket-info-form">
+                        <Text>Aucun utilisateur sélectionné</Text>
+                  </div>
+            );
+      }
+
+      // Données par défaut si ipInfo est manquant
+      const ipInfo = activeCustomerObj.ipInfo || {
+            state: 'Non défini',
+            country: 'Non défini',
+            timeZone: 'Non défini',
+            countryCode: 'US'
+      };
+
       return (
             <div className="ticket-info-form">
                   <User
                         text="A"
-                        name={activeCustomerObj.idString}
+                        name={activeCustomerObj.idString || activeCustomerObj.name || 'Utilisateur'}
                         style={{ padding: '20px 0px' }}
                   >
-                        {activeCustomerObj.email}
+                        {activeCustomerObj.email || 'Email non défini'}
                   </User>
-
                   <div className="svg-span">
                         <HiLocation />
                         <span>
-                              {activeCustomerObj.ipInfo.state},{' '}
-                              {activeCustomerObj.ipInfo.country}
+                              {ipInfo.state}, {ipInfo.country}
                         </span>
                   </div>
                   <div className="svg-span">
                         <HiClock />
-                        <span>{activeCustomerObj.ipInfo.timeZone}</span>
+                        <span>{ipInfo.timeZone}</span>
                   </div>
                   <div className="svg-span">
                         <HiFlag />
                         <span>
                               <ReactCountryFlag
-                                    countryCode={
-                                          activeCustomerObj.ipInfo?.countryCode
-                                    }
+                                    countryCode={ipInfo.countryCode}
                               />
                         </span>
                   </div>
@@ -58,26 +72,25 @@ const TicketInfoForm = ({ activeCustomerObj }) => {
                               src="https://static.generated.photos/vue-static/home/hero/3.png"
                               name="Witt"
                         />
-                        <HiTrash />
+                        <div className="team-member-actions">
+                              <HiTrash />
+                        </div>
                   </div>
+                  <Divider />
                   <div className="team-member">
                         <User
-                              src="https://static.generated.photos/vue-static/home/hero/3.png"
-                              name="Witt"
+                              src="https://static.generated.photos/vue-static/home/hero/1.png"
+                              name="Raquel"
                         />
-                        <HiTrash />
+                        <div className="team-member-actions">
+                              <HiTrash />
+                        </div>
                   </div>
-                  <Text
-                        small
-                        type="secondary"
-                        style={{
-                              textDecoration: 'underline',
-                              cursor: 'pointer',
-                        }}
-                        className="svg-span"
-                  >
-                        <HiUserPlus /> <span>Add a team member</span>
-                  </Text>
+                  <div className="team-member">
+                        <User src="" name="Add new member">
+                              <HiUserPlus />
+                        </User>
+                  </div>
             </div>
       );
 };
